@@ -9,4 +9,10 @@ if [ -f requirements.txt ]; then
     pip install -r requirements.txt
 fi
 
-echo 'Setup complete! Run: cd ~/oracles && claude'
+# Configure git credentials if TOKEN is set
+if [ -n "$GITHUB_TOKEN" ]; then
+    git remote set-url origin https://ikarsh:$GITHUB_TOKEN@github.com/ikarsh/oracles.git
+    echo 'Git configured with token'
+fi
+
+echo 'Setup complete! Run: claude'
